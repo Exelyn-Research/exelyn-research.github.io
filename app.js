@@ -125,6 +125,7 @@
   var verifierBody = document.querySelector("[data-verifier-body]");
   var verifierJson = document.querySelector("[data-verifier-json]");
   var verifierStateLabel = document.querySelector("[data-verifier-state-label]");
+  var verifierOutput = document.querySelector(".verifier-output");
   var agentLines = Array.prototype.slice.call(document.querySelectorAll("[data-agent-line]"));
   var agentReplay = document.querySelector("[data-agent-replay]");
   var agentTimers = [];
@@ -170,12 +171,28 @@
     });
   }
 
+  function highlightJson(text) {
+    var escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return escaped.replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?/g, function (match, stringValue, colon, literal) {
+      if (stringValue) {
+        var className = colon ? "json-key" : "json-string";
+        return '<span class="' + className + '">' + stringValue + "</span>" + (colon || "");
+      }
+      if (literal) return '<span class="json-bool">' + match + "</span>";
+      return '<span class="json-num">' + match + "</span>";
+    });
+  }
+
   function renderVerifier() {
     var violation = verifierState === "violation";
     if (verifierTitle) verifierTitle.textContent = translate(violation ? "showcase.lyn.violationTitle" : "showcase.lyn.validTitle");
     if (verifierBody) verifierBody.textContent = translate(violation ? "showcase.lyn.violationBody" : "showcase.lyn.validBody");
     if (verifierStateLabel) verifierStateLabel.textContent = translate(violation ? "showcase.lyn.violationState" : "showcase.lyn.validState");
     if (verifierCode) verifierCode.classList.toggle("is-violation", violation);
+    if (verifierOutput) {
+      verifierOutput.classList.toggle("is-valid", !violation);
+      verifierOutput.classList.toggle("is-violation", violation);
+    }
     verifierButtons.forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.getAttribute("data-verifier-state") === verifierState));
     });
@@ -200,7 +217,7 @@
         diagnostics: [],
         proof: { solver: "z3", obligations: 3, status: "discharged" }
       };
-      verifierJson.textContent = JSON.stringify(payload, null, 2);
+      verifierJson.innerHTML = highlightJson(JSON.stringify(payload, null, 2));
     }
   }
 

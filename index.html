@@ -117,7 +117,7 @@
 <span class="ln">04</span>      <span class="kw">requires</span> balance &gt;= amount
 <span class="ln">05</span>      <span class="kw">ensures</span> result &gt;= 0
 <span class="ln">06</span>  {
-<span class="ln">07</span>      <span class="kw">return</span> ok(balance - amount)
+<span class="ln">07</span>      <span class="kw">return</span> <span class="fn">ok</span>(balance - amount)
 <span class="ln">08</span>  }</pre>
             </div>
             <aside class="reasoning-drawer">
@@ -162,12 +162,12 @@
             <div class="verifier-code" data-verifier-code>
               <div class="verifier-code-head"><span>transfer.lyn</span><span data-i18n="showcase.lyn.contract">contract surface</span></div>
               <pre><span class="cm">// Lyn v1.2.0 · contract verifier</span>
-<span class="kw">fn</span> transfer(balance: <span class="ty">int</span>, amount: <span class="ty">int</span>) -&gt; <span class="ty">Result&lt;int&gt;</span>
+<span class="kw">fn</span> <span class="fn">transfer</span>(balance: <span class="ty">int</span>, amount: <span class="ty">int</span>) -&gt; <span class="ty">Result&lt;int&gt;</span>
     <span class="kw">requires</span> <span class="obligation" data-verifier-obligation>amount &gt; 0</span>
     <span class="kw">requires</span> balance &gt;= amount
     <span class="kw">ensures</span> result &gt;= 0
 {
-    <span class="kw">return</span> ok(balance - amount)
+    <span class="kw">return</span> <span class="fn">ok</span>(balance - amount)
 }</pre>
             </div>
             <div class="verifier-output">
@@ -339,7 +339,7 @@
           <div class="product-preview preview-lyn" aria-hidden="true">
             <div class="preview-window">
               <div class="preview-window-bar"><i></i><i></i><i></i><span>lyn — verifier</span></div>
-              <div class="preview-lyn-body"><span class="kw">fn</span> transfer(balance: <span class="ty">int</span>, amount: <span class="ty">int</span>)<br>&nbsp;&nbsp;<span class="kw">requires</span> amount &gt; 0<br>&nbsp;&nbsp;<span class="kw">ensures</span> result &gt;= 0<br><span class="ok">✓ 3 obligations · 0 errors</span><br><span class="badge">Z3 · --ai-json</span></div>
+              <div class="preview-lyn-body"><span class="kw">fn</span> <span class="fn">transfer</span>(balance: <span class="ty">int</span>, amount: <span class="ty">int</span>)<br>&nbsp;&nbsp;<span class="kw">requires</span> amount &gt; 0<br>&nbsp;&nbsp;<span class="kw">ensures</span> result &gt;= 0<br><span class="ok">✓ 3 obligations · 0 errors</span><br><span class="badge">Z3 · --ai-json</span></div>
             </div>
           </div>
           <div class="product-top">
