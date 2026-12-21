@@ -1,26 +1,28 @@
-# exelyn-research.github.io
+# Exelyn Research Website
 
-Static institutional site for Exelyn Research: systems research, formal verification, autonomous agents, and the Excode developer environment.
+The institutional site for Exelyn Research: systems research, formal verification, autonomous agents, and the Excode developer environment.
 
 ## Local preview
+
+Serve the repository root with a static HTTP server:
 
 ```sh
 python3 -m http.server 8080
 ```
 
-Open `http://127.0.0.1:8080`.
+The site is available at `http://127.0.0.1:8080`.
 
-## Languages
+## Language support
 
-The header segmented language pill supports English and Bahasa Indonesia.
-The selection is stored in `localStorage`; on a first visit the site uses the
-browser language when it is Indonesian.
+The header contains an English and Bahasa Indonesia language selector. The selection persists in `localStorage`. On a first visit, the site uses the browser language when it is Indonesian.
 
 ## Deployment
 
-The site deploys through GitHub Pages on every push to `main` using
-`.github/workflows/pages.yml`. No build step is required; `index.html`,
-`styles.css`, `i18n.js`, `app.js`, and `assets/` are served as-is.
+GitHub Pages deploys the site from `main` through `.github/workflows/pages.yml`. No build step is required; `index.html`, `styles.css`, `i18n.js`, `app.js`, and `assets/` are served as static files.
+
+## Repository policy
+
+`AGENTS.md` and the repository microagent policy define the mandatory Git identity, reference restrictions, documentation standard, and browser verification requirements for this repository. They apply to every contribution.
 
 ## Structure
 
@@ -28,9 +30,11 @@ The site deploys through GitHub Pages on every push to `main` using
 index.html                  Institutional organization site
 styles.css                  Monochrome obsidian glass design system
 i18n.js                     English and Indonesian copy
-app.js                      Navigation, language pill, and mobile menu
+app.js                      Navigation, language selector, showcase, and dialogs
 assets/exelyn-logo.svg      Exelyn Research organization mark
 assets/lyn-logo.svg         Lyn language mark
-assets/excode-logo.png      Authentic Excode mark from EXELYN404/excode
+assets/excode-logo.png      Excode mark from EXELYN404/excode
 .github/workflows/pages.yml GitHub Pages deployment
+AGENTS.md                   Repository rules
 ```
+
