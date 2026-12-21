@@ -194,9 +194,6 @@ fn main() -> int {
   const i18n = window.EXELYN_I18N;
   const languageCodes = new Set((i18n?.languages || []).map((item) => item.code));
   const langPicker = document.querySelector("[data-lang-picker]");
-  const langToggle = document.querySelector("[data-lang-toggle]");
-  const langMenu = document.querySelector("[data-lang-menu]");
-  const langCode = document.querySelector("[data-lang-code]");
   const langOptions = [...document.querySelectorAll("[data-lang]")];
   const copyButton = document.querySelector("[data-copy-install]");
   const copyLabel = copyButton?.querySelector("[data-copy-label]");
@@ -304,7 +301,7 @@ fn main() -> int {
     currentLang = normalizeLang(lang);
     root.lang = currentLang;
     root.dir = "ltr";
-    root.dataset.lang = currentLang;
+    root.dataset.locale = currentLang;
     const meta = i18n?.meta?.[currentLang] || i18n?.meta?.en;
     if (meta) {
       document.title = meta.title;
@@ -313,10 +310,12 @@ fn main() -> int {
     translateTextNodes();
     translateAttributes();
     const ui = getUi();
-    langToggle?.setAttribute("aria-label", ui.selectLanguage);
-    langMenu?.setAttribute("aria-label", ui.language);
-    if (langCode) langCode.textContent = (i18n?.languages || []).find((item) => item.code === currentLang)?.short || "EN";
-    langOptions.forEach((option) => option.setAttribute("aria-selected", String(option.dataset.lang === currentLang)));
+    langPicker?.setAttribute("aria-label", ui.language);
+    langOptions.forEach((option) => {
+      const active = option.dataset.lang === currentLang;
+      option.classList.toggle("is-active", active);
+      option.setAttribute("aria-pressed", String(active));
+    });
     syncDynamicLanguage();
     if (persist) {
       try {
@@ -490,33 +489,24 @@ fn main() -> int {
     if (!mobileNav.contains(event.target) && !menuToggle?.contains(event.target)) setMenu(false);
   });
 
-  function setLangMenu(open) {
-    if (!langToggle || !langMenu) return;
-    langToggle.setAttribute("aria-expanded", String(open));
-    langMenu.hidden = !open;
-    if (open) {
-      const selected = langOptions.find((option) => option.dataset.lang === currentLang) || langOptions[0];
-      selected?.focus();
-    }
+  langOptions.forEach((option) => {
+    option.addEventListener("click", () => applyLanguage(option.dataset.lang, true));
+  });
+
+  const layerButtons = [...document.querySelectorAll("[data-layer]")];
+
+  function selectLayer(key) {
+    layerButtons.forEach((button) => {
+      const active = button.dataset.layer === key;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
   }
 
-  langToggle?.addEventListener("click", () => {
-    setLangMenu(langToggle.getAttribute("aria-expanded") !== "true");
+  layerButtons.forEach((button) => {
+    button.addEventListener("click", () => selectLayer(button.dataset.layer));
   });
-  langOptions.forEach((option) => {
-    option.addEventListener("click", () => {
-      applyLanguage(option.dataset.lang, true);
-      setLangMenu(false);
-      langToggle?.focus();
-    });
-  });
-  document.addEventListener("click", (event) => {
-    if (!langPicker || langMenu?.hidden) return;
-    if (!langPicker.contains(event.target)) setLangMenu(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setLangMenu(false);
-  });
+  if (layerButtons.length) selectLayer(layerButtons.find((button) => button.classList.contains("is-active"))?.dataset.layer || "excode");
 
   const pointerQuery = window.matchMedia("(pointer: fine)");
   let pointerFrame = 0;
