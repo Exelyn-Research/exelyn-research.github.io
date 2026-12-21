@@ -188,16 +188,155 @@ fn main() -> int {
   const fileTabs = [...document.querySelectorAll("[data-file]")];
   let activeFile = "policy_gate";
   let labTimer;
+  let labMode = "idle";
+  let copied = false;
 
-  function setLabStatus(label, state = "ready") {
-    labStatus.textContent = label;
+  const i18n = window.EXELYN_I18N;
+  const languageCodes = new Set((i18n?.languages || []).map((item) => item.code));
+  const langPicker = document.querySelector("[data-lang-picker]");
+  const langToggle = document.querySelector("[data-lang-toggle]");
+  const langMenu = document.querySelector("[data-lang-menu]");
+  const langCode = document.querySelector("[data-lang-code]");
+  const langOptions = [...document.querySelectorAll("[data-lang]")];
+  const copyButton = document.querySelector("[data-copy-install]");
+  const copyLabel = copyButton?.querySelector("[data-copy-label]");
+  const metaDescription = document.querySelector('meta[name="description"]');
+  const textOriginals = new WeakMap();
+  const attributeOriginals = new WeakMap();
+
+  function normalizeLang(value) {
+    return languageCodes.has(value) ? value : "en";
+  }
+
+  function storedLang() {
+    try {
+      return localStorage.getItem("exelyn-lang");
+    } catch {
+      return null;
+    }
+  }
+
+  function detectLang() {
+    const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return normalizeLang(storedLang() || browser);
+  }
+
+  let currentLang = detectLang();
+
+  function getUi() {
+    return i18n?.ui?.[currentLang] || i18n?.ui?.en || {
+      selectLanguage: "Select language",
+      language: "Language",
+      copy: "Copy",
+      copied: "Copied",
+      ready: "READY",
+      running: "RUNNING",
+      pass: "PASS",
+      fail: "FAIL",
+      labReady: "Ready. Run the verifier or trigger a contract violation.",
+      runningLines: "resolving contracts...\nsolving obligations with z3...",
+      measurement: "measurement",
+      measurements: "measurements"
+    };
+  }
+
+  function translateTextNodes() {
+    const skip = "pre, code, script, style, [data-i18n-skip], .lang-menu";
+    const messages = i18n?.messages?.[currentLang] || {};
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (node.parentElement?.closest(skip)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!textOriginals.has(node)) textOriginals.set(node, node.nodeValue);
+      const original = textOriginals.get(node);
+      const key = original.trim();
+      if (currentLang === "en") {
+        node.nodeValue = original;
+      } else {
+        const translated = messages[key];
+        node.nodeValue = translated ? original.replace(key, translated) : original;
+      }
+    }
+  }
+
+  function translateAttributes() {
+    const attributes = ["aria-label", "alt", "title", "placeholder"];
+    const messages = i18n?.attributes?.[currentLang] || {};
+    document.querySelectorAll("[aria-label], [alt], [title], [placeholder]").forEach((element) => {
+      let originals = attributeOriginals.get(element);
+      if (!originals) {
+        originals = {};
+        attributeOriginals.set(element, originals);
+      }
+      for (const attribute of attributes) {
+        if (!element.hasAttribute(attribute)) continue;
+        if (!(attribute in originals)) originals[attribute] = element.getAttribute(attribute);
+        const original = originals[attribute];
+        const key = original.trim();
+        if (!key) continue;
+        const translated = messages[key];
+        element.setAttribute(attribute, currentLang === "en" ? original : (translated || original));
+      }
+    });
+  }
+
+  function syncDynamicLanguage() {
+    const ui = getUi();
+    if (labMode === "idle") {
+      labOutput.textContent = "$ lyn verify " + labData[activeFile].label + " --ai-json\n\n" + ui.labReady;
+      setLabStatus("ready");
+    } else if (labMode === "running") {
+      labOutput.textContent = "$ lyn verify " + labData[activeFile].label + " --ai-json\n\n" + ui.runningLines;
+      setLabStatus("running");
+    } else {
+      setLabStatus(labMode);
+    }
+    if (copyLabel) copyLabel.textContent = copied ? ui.copied : ui.copy;
+    updateTelemetryCount();
+  }
+
+  function applyLanguage(lang, persist = false) {
+    currentLang = normalizeLang(lang);
+    root.lang = currentLang;
+    root.dir = "ltr";
+    root.dataset.lang = currentLang;
+    const meta = i18n?.meta?.[currentLang] || i18n?.meta?.en;
+    if (meta) {
+      document.title = meta.title;
+      metaDescription?.setAttribute("content", meta.description);
+    }
+    translateTextNodes();
+    translateAttributes();
+    const ui = getUi();
+    langToggle?.setAttribute("aria-label", ui.selectLanguage);
+    langMenu?.setAttribute("aria-label", ui.language);
+    if (langCode) langCode.textContent = (i18n?.languages || []).find((item) => item.code === currentLang)?.short || "EN";
+    langOptions.forEach((option) => option.setAttribute("aria-selected", String(option.dataset.lang === currentLang)));
+    syncDynamicLanguage();
+    if (persist) {
+      try {
+        localStorage.setItem("exelyn-lang", currentLang);
+      } catch {
+        /* Storage can be unavailable in private or file contexts. */
+      }
+    }
+  }
+
+  function setLabStatus(state = "ready") {
+    labStatus.textContent = getUi()[state] || state.toUpperCase();
     labStatus.dataset.status = state;
   }
 
   function setLabOutput(value, state = "ready") {
+    labMode = state;
     labOutput.textContent = value;
     labOutput.classList.toggle("is-error", state === "fail");
-    setLabStatus(state === "fail" ? "FAIL" : state === "pass" ? "PASS" : "READY", state);
+    setLabStatus(state);
   }
 
   function selectFile(key) {
@@ -210,18 +349,20 @@ fn main() -> int {
     });
     labFileLabel.textContent = data.label;
     labCode.innerHTML = highlight(data.code);
-    labOutput.textContent = "$ lyn verify " + data.label + " --ai-json\n\nReady. Run the verifier or trigger a contract violation.";
+    labMode = "idle";
+    labOutput.textContent = "$ lyn verify " + data.label + " --ai-json\n\n" + getUi().labReady;
     labOutput.classList.remove("is-error");
-    setLabStatus("READY", "ready");
+    setLabStatus("ready");
   }
 
   function runLab(kind) {
     const data = labData[activeFile];
     const result = kind === "verify" ? data.verify : data.violation;
     window.clearTimeout(labTimer);
-    setLabStatus("RUNNING", "running");
+    labMode = "running";
+    setLabStatus("running");
     labOutput.classList.remove("is-error");
-    labOutput.textContent = "$ lyn verify " + data.label + " --ai-json\n\nresolving contracts...\nsolving obligations with z3...";
+    labOutput.textContent = "$ lyn verify " + data.label + " --ai-json\n\n" + getUi().runningLines;
     labTimer = window.setTimeout(() => {
       setLabOutput(JSON.stringify(result, null, 2), result.ok ? "pass" : "fail");
     }, reduceMotion.matches ? 0 : 280);
@@ -249,10 +390,12 @@ fn main() -> int {
       document.execCommand("copy");
       area.remove();
     }
-    label.textContent = "Copied";
+    copied = true;
+    label.textContent = getUi().copied;
     button.classList.add("is-copied");
     window.setTimeout(() => {
-      label.textContent = "Copy";
+      copied = false;
+      label.textContent = getUi().copy;
       button.classList.remove("is-copied");
     }, 1600);
   });
@@ -268,6 +411,13 @@ fn main() -> int {
   const filterButtons = [...document.querySelectorAll("[data-filter]")];
   const telemetryCards = [...document.querySelectorAll("[data-category]")];
   const telemetryCount = document.querySelector("[data-telemetry-count]");
+
+  function updateTelemetryCount() {
+    const ui = getUi();
+    const visible = telemetryCards.filter((card) => !card.hidden).length;
+    telemetryCount.textContent = `${visible} ${visible === 1 ? ui.measurement : ui.measurements}`;
+  }
+
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter;
@@ -286,7 +436,7 @@ fn main() -> int {
           window.requestAnimationFrame(() => card.classList.remove("is-entering"));
         }
       });
-      telemetryCount.textContent = `${visible} measurement${visible === 1 ? "" : "s"}`;
+      updateTelemetryCount();
     });
   });
 
@@ -340,6 +490,34 @@ fn main() -> int {
     if (!mobileNav.contains(event.target) && !menuToggle?.contains(event.target)) setMenu(false);
   });
 
+  function setLangMenu(open) {
+    if (!langToggle || !langMenu) return;
+    langToggle.setAttribute("aria-expanded", String(open));
+    langMenu.hidden = !open;
+    if (open) {
+      const selected = langOptions.find((option) => option.dataset.lang === currentLang) || langOptions[0];
+      selected?.focus();
+    }
+  }
+
+  langToggle?.addEventListener("click", () => {
+    setLangMenu(langToggle.getAttribute("aria-expanded") !== "true");
+  });
+  langOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      applyLanguage(option.dataset.lang, true);
+      setLangMenu(false);
+      langToggle?.focus();
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (!langPicker || langMenu?.hidden) return;
+    if (!langPicker.contains(event.target)) setLangMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setLangMenu(false);
+  });
+
   const pointerQuery = window.matchMedia("(pointer: fine)");
   let pointerFrame = 0;
   let pointerX = 0;
@@ -364,4 +542,6 @@ fn main() -> int {
       surface.style.setProperty("--gy", `${event.clientY - rect.top}px`);
     }, { passive: true });
   });
+
+  applyLanguage(currentLang);
 })();
