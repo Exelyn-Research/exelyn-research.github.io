@@ -27,6 +27,7 @@
       <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria="nav.primary">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#principles" data-i18n="nav.principles">Principles</a>
         <a href="#products" data-i18n="nav.products">Products</a>
         <a href="#publications" data-i18n="nav.publications">Publications</a>
         <a href="#community" data-i18n="nav.community">Community</a>
@@ -51,6 +52,7 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-i18n-aria="nav.mobile" data-mobile-nav hidden>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#principles" data-i18n="nav.principles">Principles</a>
       <a href="#products" data-i18n="nav.products">Products</a>
       <a href="#publications" data-i18n="nav.publications">Publications</a>
       <a href="#community" data-i18n="nav.community">Community</a>
@@ -71,6 +73,117 @@
           <span data-i18n="hero.cta.research">Read Research</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="showcase" aria-labelledby="showcase-title">
+      <h2 class="sr-only" id="showcase-title" data-i18n="showcase.title">One surface for authoring, execution, and proof.</h2>
+      <div class="showcase glass" data-showcase>
+        <div class="showcase-chrome">
+          <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="showcase-path"><strong>exelyn</strong> / unified-stack</span>
+          <span class="showcase-status"><i class="status-dot" aria-hidden="true"></i><span data-i18n="showcase.status">Local · deterministic · inspectable</span></span>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="Ecosystem preview" data-i18n-aria="showcase.tabsLabel">
+          <button class="showcase-tab" type="button" role="tab" id="showcase-tab-excode" aria-controls="showcase-excode" aria-selected="true" data-showcase-tab="excode">
+            <span class="tab-mark" aria-hidden="true">EX</span><span data-i18n="showcase.tab.excode">Excode Workspace</span>
+          </button>
+          <button class="showcase-tab" type="button" role="tab" id="showcase-tab-agent" aria-controls="showcase-agent" aria-selected="false" data-showcase-tab="agent">
+            <span class="tab-mark" aria-hidden="true">AG</span><span data-i18n="showcase.tab.agent">EXELYN AGENT Kernel</span>
+          </button>
+          <button class="showcase-tab" type="button" role="tab" id="showcase-tab-lyn" aria-controls="showcase-lyn" aria-selected="false" data-showcase-tab="lyn">
+            <span class="tab-mark" aria-hidden="true">LY</span><span data-i18n="showcase.tab.lyn">Lyn v1.2.0 Verifier</span>
+          </button>
+        </div>
+
+        <div class="showcase-panel" id="showcase-excode" role="tabpanel" aria-labelledby="showcase-tab-excode" data-showcase-panel="excode">
+          <div class="excode-layout">
+            <div class="workspace-tree">
+              <p class="panel-label"><span data-i18n="showcase.excode.workspace">Workspace</span><span>EXCODE</span></p>
+              <div class="file-row"><span class="file-dot"></span>assets</div>
+              <div class="file-row is-active"><span class="file-dot"></span>src</div>
+              <div class="file-row is-nested"><span class="file-dot"></span>contract.lyn</div>
+              <div class="file-row is-nested"><span class="file-dot"></span>server.lyn</div>
+              <div class="file-row is-nested"><span class="file-dot"></span>ledger.lyn</div>
+              <div class="file-row"><span class="file-dot"></span>tests</div>
+              <div class="file-row"><span class="file-dot"></span>AGENTS.md</div>
+            </div>
+            <div class="workspace-code">
+              <div class="code-head"><span class="live-dot" aria-hidden="true"></span>contract.lyn<span>Lyn</span></div>
+              <pre class="code-body"><span class="ln">01</span>  <span class="cm">// reject invalid state before dispatch</span>
+<span class="ln">02</span>  <span class="kw">fn</span> <span class="fn">transfer</span>(balance: <span class="ty">int</span>, amount: <span class="ty">int</span>) -&gt; <span class="ty">Result&lt;int&gt;</span>
+<span class="ln">03</span>      <span class="kw">requires</span> amount &gt; 0
+<span class="ln">04</span>      <span class="kw">requires</span> balance &gt;= amount
+<span class="ln">05</span>      <span class="kw">ensures</span> result &gt;= 0
+<span class="ln">06</span>  {
+<span class="ln">07</span>      <span class="kw">return</span> ok(balance - amount)
+<span class="ln">08</span>  }</pre>
+            </div>
+            <aside class="reasoning-drawer">
+              <p class="panel-label"><span data-i18n="showcase.excode.ai">AI reasoning</span><span data-i18n="showcase.excode.streaming">streaming</span></p>
+              <p class="reasoning-note" data-i18n="showcase.excode.note">The contract surface rejects malformed payloads before any tool or network call can run.</p>
+              <ul class="reasoning-steps">
+                <li data-i18n="showcase.excode.step1">Guard the caller precondition</li>
+                <li data-i18n="showcase.excode.step2">Trace the fallible path</li>
+                <li data-i18n="showcase.excode.step3">Emit a machine-readable proof</li>
+              </ul>
+              <div class="excode-terminal"><div><span class="prompt">$</span> lyn verify contract.lyn --ai-json</div><div class="ok">✓ 3 obligations · 0 errors · 4 ms</div></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="showcase-panel" id="showcase-agent" role="tabpanel" aria-labelledby="showcase-tab-agent" data-showcase-panel="agent" hidden>
+          <div class="agent-layout">
+            <div class="agent-terminal" aria-live="polite">
+              <p class="panel-label"><span data-i18n="showcase.agent.trace">Mission trace</span><span>LIVE</span></p>
+              <div class="agent-line is-lit" data-agent-line><span class="agent-prompt">01</span><span><strong>POLICY GATE</strong> · tool request blocked</span></div>
+              <div class="agent-line is-lit" data-agent-line><span class="agent-prompt">02</span><span><span class="deny">DENY /etc/passwd</span> · path outside workspace policy</span></div>
+              <div class="agent-line is-lit" data-agent-line><span class="agent-prompt">03</span><span>500 concurrent missions · admission control stable</span></div>
+              <div class="agent-line is-lit" data-agent-line><span class="agent-prompt">04</span><span><span class="pass">SIGKILL</span> recovery completed in <strong>11 ms</strong></span></div>
+              <div class="agent-gap" aria-hidden="true"></div>
+              <div class="agent-line is-lit" data-agent-line><span class="agent-prompt">05</span><span>SHA-256 ledger replay · <strong>verified</strong> · 0 drift</span></div>
+            </div>
+            <div class="agent-evidence">
+              <p class="panel-label"><span data-i18n="showcase.agent.evidence">Evidence</span><span>KERNEL</span></p>
+              <div class="evidence-stat"><b>500</b><span data-i18n="showcase.agent.missions">concurrent missions</span></div>
+              <div class="evidence-stat"><b>11 ms</b><span data-i18n="showcase.agent.recovery">SIGKILL recovery</span></div>
+              <div class="evidence-stat"><b>0</b><span data-i18n="showcase.agent.drift">ledger drift</span></div>
+              <button class="agent-replay" type="button" data-agent-replay>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 15a7 7 0 0 0 12-5.5M18.5 9A7 7 0 0 0 6.5 14.5"/></svg>
+                <span data-i18n="showcase.agent.replay">Replay mission log</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-panel" id="showcase-lyn" role="tabpanel" aria-labelledby="showcase-tab-lyn" data-showcase-panel="lyn" hidden>
+          <div class="verifier-layout">
+            <div class="verifier-code" data-verifier-code>
+              <div class="verifier-code-head"><span>transfer.lyn</span><span data-i18n="showcase.lyn.contract">contract surface</span></div>
+              <pre><span class="cm">// Lyn v1.2.0 · contract verifier</span>
+<span class="kw">fn</span> transfer(balance: <span class="ty">int</span>, amount: <span class="ty">int</span>) -&gt; <span class="ty">Result&lt;int&gt;</span>
+    <span class="kw">requires</span> <span class="obligation" data-verifier-obligation>amount &gt; 0</span>
+    <span class="kw">requires</span> balance &gt;= amount
+    <span class="kw">ensures</span> result &gt;= 0
+{
+    <span class="kw">return</span> ok(balance - amount)
+}</pre>
+            </div>
+            <div class="verifier-output">
+              <div class="verifier-output-head"><span data-i18n="showcase.lyn.diagnostic">AI diagnostic</span><span class="state-pill" data-verifier-state-label>VALID</span></div>
+              <div class="verifier-output-body">
+                <div class="verifier-switch" role="group" aria-label="Proof state" data-i18n-aria="showcase.lyn.toggleLabel">
+                  <button type="button" data-verifier-state="valid" aria-pressed="true" data-i18n="showcase.lyn.valid">Valid Proof (Z3 SMT)</button>
+                  <button type="button" data-verifier-state="violation" aria-pressed="false" data-i18n="showcase.lyn.violation">Contract Violation (E2003)</button>
+                </div>
+                <p class="verifier-verdict" data-verifier-title>All obligations discharged</p>
+                <p data-verifier-body>Z3 proved the boundary conditions for every modeled input.</p>
+                <pre class="verifier-json" data-verifier-json>{}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -127,6 +240,40 @@
       </div>
     </section>
 
+    <section class="section principles" id="principles" aria-labelledby="principles-title">
+      <div class="section-heading">
+        <p class="kicker" data-i18n="principles.kicker">Engineering &amp; Security</p>
+        <h2 id="principles-title" data-i18n="principles.title">Principles that survive production.</h2>
+        <p class="section-lead" data-i18n="principles.lead">The operating constraints behind every system we publish: inspectable code, verifiable behavior, local execution, and evidence that can be reproduced.</p>
+      </div>
+      <div class="principle-grid">
+        <article class="principle-card glass">
+          <div class="principle-mark" aria-hidden="true">01</div>
+          <span class="principle-index">OPEN SOURCE</span>
+          <h3 data-i18n="principles.transparency.title">Open-Source Transparency</h3>
+          <p data-i18n="principles.transparency.body">Source, tests, and release artifacts stay inspectable. Claims should be reproducible from the repository, not accepted on trust.</p>
+        </article>
+        <article class="principle-card glass">
+          <div class="principle-mark" aria-hidden="true">02</div>
+          <span class="principle-index">FORMAL METHODS</span>
+          <h3 data-i18n="principles.formal.title">Formal Verification First</h3>
+          <p data-i18n="principles.formal.body">Contracts, invariants, and proof obligations belong in the programming model, before deployment and outside the prompt.</p>
+        </article>
+        <article class="principle-card glass">
+          <div class="principle-mark" aria-hidden="true">03</div>
+          <span class="principle-index">LOCAL BY DEFAULT</span>
+          <h3 data-i18n="principles.local.title">Zero-Telemetry Local Execution</h3>
+          <p data-i18n="principles.local.body">Developer environments and agent kernels run locally. No hidden telemetry, no silent data plane, no remote dependency for core work.</p>
+        </article>
+        <article class="principle-card glass">
+          <div class="principle-mark" aria-hidden="true">04</div>
+          <span class="principle-index">AUDIT TRAIL</span>
+          <h3 data-i18n="principles.audit.title">Reproducible Audits</h3>
+          <p data-i18n="principles.audit.body">Every consequential action should leave a deterministic record: a ledger, a proof trace, or a replayable mission log.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section products" id="products" aria-labelledby="products-title">
       <div class="section-heading">
         <p class="kicker" data-i18n="products.kicker">Products</p>
@@ -136,6 +283,16 @@
 
       <div class="product-grid">
         <article class="product-card glass">
+          <div class="product-preview preview-excode" aria-hidden="true">
+            <div class="preview-window">
+              <div class="preview-window-bar"><i></i><i></i><i></i><span>excode — workspace</span></div>
+              <div class="preview-excode-body">
+                <div class="preview-tree"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="preview-code"><span class="dim">//</span> <span class="acc">contract.lyn</span><br><em>fn</em> transfer(balance: int,<br>&nbsp;&nbsp;amount: int) -&gt; Result&lt;int&gt;<br><span class="dim">  requires</span> amount &gt; 0<br><span class="dim">  ensures</span> result &gt;= 0</div>
+                <div class="preview-ai"><span></span></div>
+              </div>
+            </div>
+          </div>
           <div class="product-top">
             <span class="product-logo"><img src="assets/excode-logo.png" alt="Excode logo" width="48" height="48" data-i18n-alt="alt.excode"></span>
             <span class="product-kind" data-i18n="products.excode.kind">Developer environment</span>
@@ -155,6 +312,12 @@
         </article>
 
         <article class="product-card glass">
+          <div class="product-preview preview-agent" aria-hidden="true">
+            <div class="preview-window">
+              <div class="preview-window-bar"><i></i><i></i><i></i><span>exelyn-agent — kernel</span></div>
+              <div class="preview-agent-body"><span class="prompt">01</span> <strong>POLICY GATE</strong> · blocked<br><span class="prompt">02</span> <span class="warn">DENY /etc/passwd</span><br><span class="prompt">03</span> 500 missions · stable<br><div class="rule"></div><span class="prompt">04</span> SIGKILL recovery · <strong>11 ms</strong><br><span class="prompt">05</span> SHA-256 ledger · verified</div>
+            </div>
+          </div>
           <div class="product-top">
             <span class="product-logo"><img src="assets/exelyn-logo.svg" alt="EXELYN AGENT logo" width="48" height="48" data-i18n-alt="alt.agent"></span>
             <span class="product-kind" data-i18n="products.agent.kind">Autonomous agent</span>
@@ -173,6 +336,12 @@
         </article>
 
         <article class="product-card glass">
+          <div class="product-preview preview-lyn" aria-hidden="true">
+            <div class="preview-window">
+              <div class="preview-window-bar"><i></i><i></i><i></i><span>lyn — verifier</span></div>
+              <div class="preview-lyn-body"><span class="kw">fn</span> transfer(balance: <span class="ty">int</span>, amount: <span class="ty">int</span>)<br>&nbsp;&nbsp;<span class="kw">requires</span> amount &gt; 0<br>&nbsp;&nbsp;<span class="kw">ensures</span> result &gt;= 0<br><span class="ok">✓ 3 obligations · 0 errors</span><br><span class="badge">Z3 · --ai-json</span></div>
+            </div>
+          </div>
           <div class="product-top">
             <span class="product-logo"><img src="assets/lyn-logo.svg" alt="Lyn logo" width="48" height="48" data-i18n-alt="alt.lyn"></span>
             <span class="product-kind" data-i18n="products.lyn.kind">Systems language</span>
@@ -207,7 +376,7 @@
       </div>
 
       <div class="publication-list">
-        <a class="publication-card glass" href="https://exelynresearch.medium.com/from-compiler-to-production-scaling-lyn-to-v1-2-0-inside-a-deterministic-ai-agent-kernel-e69be945fff1" target="_blank" rel="noreferrer">
+        <a class="publication-card glass" href="https://exelynresearch.medium.com/from-compiler-to-production-scaling-lyn-to-v1-2-0-inside-a-deterministic-ai-agent-kernel-e69be945fff1" target="_blank" rel="noreferrer" data-publication-open="one" aria-haspopup="dialog">
           <div class="publication-meta"><span data-i18n="publications.one.meta">Medium — Systems Engineering</span><span>2026</span></div>
           <div class="publication-body">
             <h3 data-i18n="publications.one.title">Part II — From Compiler to Production: Scaling Lyn to v1.2.0 Inside a Deterministic AI Agent Kernel</h3>
@@ -217,7 +386,7 @@
           <svg class="icon publication-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
 
-        <a class="publication-card glass" href="https://exelynresearch.medium.com/deterministic-systems-verified-by-contract-introducing-lyn-v1-0-0-584c4b4e04fc" target="_blank" rel="noreferrer">
+        <a class="publication-card glass" href="https://exelynresearch.medium.com/deterministic-systems-verified-by-contract-introducing-lyn-v1-0-0-584c4b4e04fc" target="_blank" rel="noreferrer" data-publication-open="two" aria-haspopup="dialog">
           <div class="publication-meta"><span data-i18n="publications.two.meta">Medium — Language Design</span><span>2026</span></div>
           <div class="publication-body">
             <h3 data-i18n="publications.two.title">Part I — Introducing Lyn: A Contract-Verified Systems Language for Deterministic AI Agents</h3>
@@ -227,7 +396,7 @@
           <svg class="icon publication-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
 
-        <a class="publication-card glass" href="https://github.com/Exelyn-Research/lyn-lang/tree/main/tests/enterprise" target="_blank" rel="noreferrer">
+        <a class="publication-card glass" href="https://github.com/Exelyn-Research/lyn-lang/tree/main/tests/enterprise" target="_blank" rel="noreferrer" data-publication-open="three" aria-haspopup="dialog">
           <div class="publication-meta"><span data-i18n="publications.three.meta">GitHub — Technical Report</span><span>2026</span></div>
           <div class="publication-body">
             <h3 data-i18n="publications.three.title">Enterprise Workload Audit: 500-Mission Concurrency &amp; SIGKILL Ledger Recovery</h3>
@@ -316,6 +485,26 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="publication-dialog glass" data-publication-dialog aria-labelledby="publication-dialog-title">
+    <div class="publication-dialog-inner">
+      <div class="publication-dialog-top">
+        <p class="publication-dialog-kicker" data-i18n="publications.modal.abstract">Executive abstract</p>
+        <button class="publication-dialog-close" type="button" data-publication-close data-i18n-aria="publications.modal.close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <h3 id="publication-dialog-title" data-publication-title></h3>
+      <p class="publication-dialog-meta" data-publication-meta></p>
+      <p class="publication-abstract" data-publication-abstract="1"></p>
+      <p class="publication-abstract" data-publication-abstract="2"></p>
+      <p class="publication-abstract" data-publication-abstract="3"></p>
+      <a class="publication-dialog-link" href="https://exelynresearch.medium.com" target="_blank" rel="noreferrer" data-publication-link>
+        <span data-publication-link-label>Read the full note</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </dialog>
 
   <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
