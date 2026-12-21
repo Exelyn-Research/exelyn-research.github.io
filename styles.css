@@ -1028,3 +1028,36 @@ body.modal-open{overflow:hidden}
   .principle-grid{grid-template-columns:1fr}.principle-card{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.glass::after{transition:none}.publication-dialog[open]{animation:none}}
+
+/* Ecosystem */
+.ecosystem { padding-top: 28px; }
+.ecosystem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 38px; }
+.ecosystem-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 278px;
+  padding: 30px;
+  border-top: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent);
+  box-shadow: none;
+  transition: transform 220ms var(--ease), border-color 220ms ease, background 220ms ease;
+}
+.ecosystem-card:hover { transform: translateY(-2px); border-color: var(--hairline-strong); background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent); }
+.ecosystem-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+.ecosystem-index { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; }
+.ecosystem-kind { max-width: 120px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: 0.12em; line-height: 1.5; text-align: right; text-transform: uppercase; }
+.ecosystem-card h3 { margin: 0 0 10px; color: var(--text); font-family: var(--mono); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; }
+.ecosystem-desc { margin: 0 0 24px; color: var(--body); font-size: 12.5px; line-height: 1.7; }
+.ecosystem-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: 0.05em; line-height: 1.6; text-transform: uppercase; }
+.ecosystem-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; color: var(--text); font-size: 12px; font-weight: 500; transition: color 160ms ease; }
+.ecosystem-link .icon { width: 15px; height: 15px; color: var(--muted); transition: transform 160ms ease, color 160ms ease; }
+.ecosystem-link:hover { color: var(--body); }
+.ecosystem-link:hover .icon { color: var(--text); transform: translate(2px, -2px); }
+@media (max-width: 1023px) {
+  .ecosystem-grid { grid-template-columns: 1fr; max-width: 720px; margin: 38px auto 0; }
+  .ecosystem-card { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .ecosystem-card { padding: 24px; }
+}

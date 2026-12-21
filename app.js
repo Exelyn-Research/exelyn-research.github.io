@@ -7,6 +7,18 @@
   var languageCodes = new Set(Object.keys(messages));
   var storageKey = "exelyn-language";
   var currentLang = "en";
+  var ecosystemRepositories = {
+    mcp: "https://github.com/Exelyn-Research/lyn-mcp",
+    supabase: "https://github.com/Exelyn-Research/lyn-supabase",
+    vercel: "https://github.com/Exelyn-Research/lyn-vercel-starter"
+  };
+
+  function hydrateEcosystemLinks() {
+    document.querySelectorAll("[data-ecosystem-link]").forEach(function (link) {
+      var repository = ecosystemRepositories[link.getAttribute("data-ecosystem-link")];
+      if (repository) link.setAttribute("href", repository);
+    });
+  }
 
   var languageButtons = Array.prototype.slice.call(document.querySelectorAll("[data-lang]"));
   var menuToggle = document.querySelector("[data-menu-toggle]");
@@ -331,5 +343,6 @@
     else if ((navigator.language || "").toLowerCase().indexOf("id") === 0) initial = "id";
   } catch (error) {}
 
+  hydrateEcosystemLinks();
   applyLanguage(initial, false);
 })();
