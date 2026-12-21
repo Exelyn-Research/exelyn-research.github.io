@@ -297,7 +297,7 @@ img { max-width: 100%; }
 .hero {
   width: min(var(--max), calc(100% - 48px));
   margin: 0 auto;
-  padding: 140px 0 84px;
+  padding: 120px 0 40px;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(370px, 0.9fr);
   align-items: center;
@@ -324,9 +324,9 @@ img { max-width: 100%; }
   flex: none;
 }
 .hero h1 {
-  margin: 20px 0 20px;
+  margin: 18px 0 18px;
   max-width: 850px;
-  font-size: clamp(3rem, 5.35vw, 5.35rem);
+  font-size: clamp(3rem, 5vw, 5rem);
   line-height: 0.93;
   letter-spacing: -0.072em;
   font-weight: 600;
@@ -365,7 +365,7 @@ img { max-width: 100%; }
 .button-small { min-height: 36px; padding: 0 11px; font-size: 9px; }
 .button .icon { width: 14px; height: 14px; }
 
-.installer { margin-top: 26px; padding: 0; overflow: hidden; border-radius: 11px; }
+.installer { margin-top: 22px; padding: 0; overflow: hidden; border-radius: 11px; }
 .installer-head {
   display: flex;
   align-items: center;
@@ -423,7 +423,7 @@ img { max-width: 100%; }
 .hero-meta {
   display: flex;
   gap: 26px;
-  margin-top: 22px;
+  margin-top: 18px;
   padding-top: 15px;
   border-top: 1px solid var(--hairline);
 }
@@ -852,8 +852,8 @@ img { max-width: 100%; }
 .installer-code { max-width: 100%; }
 
 .hero-mark {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   margin-bottom: 18px;
   border: 1px solid var(--hairline);
   border-radius: 13px;
