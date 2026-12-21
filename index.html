@@ -4,432 +4,320 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060608">
-  <meta name="description" content="Exelyn Research engineers contract-verified systems languages, self-verifying autonomous agents, and next-generation developer environments for predictable production execution.">
-  <title>Exelyn Research — Deterministic infrastructure for autonomous software</title>
+  <meta name="description" content="Exelyn Research is an independent technology and research organization advancing formal verification, systems programming languages, and self-verifying AI infrastructure.">
+  <title>Exelyn Research — Deterministic foundations for autonomous software</title>
   <link rel="icon" href="assets/exelyn-logo.svg" type="image/svg+xml">
   <link rel="preload" href="assets/exelyn-logo.svg" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="specular-light" aria-hidden="true"></div>
-  <div class="canvas-grid" aria-hidden="true"></div>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+  <div class="ambient" aria-hidden="true"></div>
 
-  <header class="site-header glass" data-header>
-    <a class="brand" href="#top" aria-label="Exelyn Research home">
-      <span class="brand-mark"><img src="assets/exelyn-logo.svg" alt="" width="40" height="40"></span>
-      <span class="brand-wordmark">EXELYN <span>RESEARCH</span></span>
-    </a>
+  <header class="site-header" data-header>
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Exelyn Research home" data-i18n-aria="nav.home">
+        <img src="assets/exelyn-logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">Exelyn Research</span>
+      </a>
 
-    <nav class="primary-nav" aria-label="Primary navigation" data-nav>
-      <a href="#mission" data-section="mission">Mission</a>
-      <a href="#architecture" data-section="architecture">Architecture</a>
-      <a href="#lab" data-section="lab">Interactive Lab</a>
-      <a href="#ecosystem" data-section="ecosystem">Ecosystem</a>
-      <a href="#telemetry" data-section="telemetry">Telemetry</a>
-    </nav>
+      <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#publications" data-i18n="nav.publications">Publications</a>
+        <a href="#community" data-i18n="nav.community">Community</a>
+      </nav>
 
-    <div class="header-actions">
-      <div class="lang-switch" role="group" aria-label="Language" data-lang-picker>
-        <button class="lang-segment" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button class="lang-segment" type="button" data-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia">ID</button>
-        <button class="lang-segment" type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
-        <button class="lang-segment" type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JA</button>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-lang-picker data-i18n-aria="nav.lang">
+          <button class="lang-segment is-active" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <button class="lang-segment" type="button" data-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia">ID</button>
+        </div>
+        <a class="icon-link" href="https://github.com/Exelyn-Research" target="_blank" rel="noreferrer" aria-label="Exelyn Research on GitHub" data-i18n-aria="nav.github">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+          <span class="sr-only" data-menu-label>Open menu</span>
+          <svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
       </div>
-      <a class="icon-link" href="https://github.com/Exelyn-Research" target="_blank" rel="noreferrer" aria-label="Exelyn Research on GitHub">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
-      </a>
-      <a class="icon-link" href="https://t.me/exelynagentcommunity" target="_blank" rel="noreferrer" aria-label="Exelyn Agent community on Telegram">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.9 3.6-2.9 13.5c-.2 1-.8 1.3-1.6.8l-4.5-3.3-2.2 2.1c-.3.3-.5.5-1 .5-.6 0-.7-.2-.9-.8l-1.7-5.2-4.5-1.4c-1-.3-1-1 .2-1.5L20.3 2.2c.9-.4 1.8.2 1.6 1.4Z"/></svg>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
-        <span class="sr-only">Open menu</span>
-        <svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-      </button>
     </div>
 
-    <nav class="mobile-nav glass" id="mobile-nav" aria-label="Mobile navigation" data-mobile-nav hidden>
-      <a href="#mission">Mission</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#lab">Interactive Lab</a>
-      <a href="#ecosystem">Ecosystem</a>
-      <a href="#telemetry">Telemetry</a>
-      <div class="mobile-nav-links">
-        <a href="https://github.com/Exelyn-Research" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://t.me/exelynagentcommunity" target="_blank" rel="noreferrer">Telegram</a>
-      </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-i18n-aria="nav.mobile" data-mobile-nav hidden>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#products" data-i18n="nav.products">Products</a>
+      <a href="#publications" data-i18n="nav.publications">Publications</a>
+      <a href="#community" data-i18n="nav.community">Community</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <div class="hero-mark"><img src="assets/exelyn-logo.svg" alt="Exelyn Research" width="64" height="64"></div>
-        <div class="eyebrow"><span class="status-dot"></span> Independent research &amp; systems engineering <span class="eyebrow-sep">/</span> EST. 2026</div>
-        <h1>Deterministic Infrastructure for <span>Autonomous Software.</span></h1>
-        <p class="hero-lead">Exelyn Research engineers contract-verified systems languages, self-verifying autonomous agents, and next-generation developer environments built for predictable production execution.</p>
-
-        <div class="hero-actions">
-          <a class="button button-primary" href="#ecosystem">Explore the ecosystem <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="button button-ghost" href="#architecture">Read the architecture <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        </div>
-
-        <div class="hero-meta" aria-label="Organization profile">
-          <div><strong>03</strong><span>research pillars</span></div>
-          <div><strong>02</strong><span>runtime layers</span></div>
-          <div><strong>146.9 KB</strong><span>deterministic core</span></div>
-        </div>
-      </div>
-
-      <aside class="hero-panel ecosystem-matrix glass" aria-labelledby="matrix-title">
-        <div class="panel-head">
-          <span class="mono-label" id="matrix-title">ECOSYSTEM ARCHITECTURE</span>
-          <span class="panel-status"><span class="status-dot"></span> three layers / one path</span>
-        </div>
-        <div class="layer-stack" role="group" aria-label="Exelyn Research ecosystem architecture">
-          <button class="layer-node is-active" type="button" data-layer="excode" aria-pressed="true">
-            <span class="layer-index">01</span>
-            <span class="layer-copy"><span class="layer-label">DEVELOPER ENVIRONMENT</span><strong>Excode</strong><span class="layer-meta">Intelligent workspace &amp; agentic coding</span></span>
-            <span class="layer-state">BUILD</span>
-          </button>
-          <div class="layer-connector" aria-hidden="true"><span></span></div>
-          <button class="layer-node" type="button" data-layer="agent" aria-pressed="false">
-            <span class="layer-index">02</span>
-            <span class="layer-copy"><span class="layer-label">AUTONOMOUS RUNTIME</span><strong>EXELYN AGENT</strong><span class="layer-meta">Evidence-gated planning, replay, orchestration</span></span>
-            <span class="layer-state">ORCHESTRATE</span>
-          </button>
-          <div class="layer-connector" aria-hidden="true"><span></span></div>
-          <button class="layer-node" type="button" data-layer="lyn" aria-pressed="false">
-            <span class="layer-index">03</span>
-            <span class="layer-copy"><span class="layer-label">DETERMINISTIC CORE</span><strong>Lyn v1.2.0</strong><span class="layer-meta">Contract-verified C99/WASI kernel</span></span>
-            <span class="layer-state">VERIFY</span>
-          </button>
-        </div>
-        <div class="layer-path"><span>intent</span><i></i><span>execution</span><i></i><span>evidence</span></div>
-        <div class="panel-foot"><span>one workspace</span><span>one runtime</span><span>one core</span></div>
-      </aside>
-    </section>
-
-    <section class="section" id="mission">
-      <div class="section-head">
-        <div class="section-kicker"><span>01</span> Mission</div>
-        <h2>Autonomy is an evidence problem.</h2>
-        <p class="section-note">The organization’s work starts where model confidence ends: isolated dry-runs, deterministic signals, and a fail-closed gate before anything touches a live system.</p>
-      </div>
-
-      <div class="mission-lead glass">
-        <div class="mission-lead-copy">
-          <span class="mono-label">EXELYN RESEARCH / PURPOSE</span>
-          <p>Exelyn Research is an independent systems research and engineering organization. We build Excode, EXELYN AGENT, and Lyn as one evidence path: an intelligent workspace, an autonomous runtime, and a contract-verified deterministic core. Probabilistic routing stays outside the execution boundary; every high-impact mutation is gated by contracts, tests, and replayable evidence.</p>
-        </div>
-        <dl class="mission-facts">
-          <div><dt>Research axis</dt><dd>Agentic execution</dd></div>
-          <div><dt>Execution model</dt><dd>Deterministic core</dd></div>
-          <div><dt>Default state</dt><dd>Read-only / dry-run</dd></div>
-        </dl>
-      </div>
-
-      <div class="pillar-grid">
-        <article class="pillar-card glass">
-          <div class="card-top"><span class="card-index">01</span><span class="card-tag">CONTROL</span></div>
-          <h3>Deterministic control planes</h3>
-          <p>Probabilistic LLM routing is isolated from execution. The kernel receives typed plans, bounded budgets, and explicit gates — not open-ended intent.</p>
-          <div class="card-meta"><span>typed plans</span><span>budget gates</span><span>no blind writes</span></div>
-        </article>
-        <article class="pillar-card glass">
-          <div class="card-top"><span class="card-index">02</span><span class="card-tag">PROOF</span></div>
-          <h3>Formal verification in everyday tooling</h3>
-          <p>Contracts are part of the language: <code>requires</code>, <code>ensures</code>, <code>invariant</code>, and <code>old</code> are checked by the compiler and surfaced through Z3 SMT and <code>--ai-json</code> diagnostics.</p>
-          <div class="card-meta"><span>Z3 SMT</span><span>AI-JSON</span><span>fail-closed</span></div>
-        </article>
-        <article class="pillar-card glass">
-          <div class="card-top"><span class="card-index">03</span><span class="card-tag">SURFACE</span></div>
-          <h3>Minimalist, auditable infrastructure</h3>
-          <p>Sub-megabyte binaries, flat RSS profiles, and reproducible offline builds. The system stays small enough to inspect and predictable enough to operate.</p>
-          <div class="card-meta"><span>439 KB compiler</span><span>flat RSS</span><span>offline builds</span></div>
-        </article>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow" data-i18n="hero.eyebrow">EXELYN RESEARCH — SYSTEMS &amp; AUTONOMOUS INTELLIGENCE</p>
+      <h1 id="hero-title" data-i18n="hero.title">Building deterministic foundations for autonomous software.</h1>
+      <p class="hero-lead" data-i18n="hero.lead">Exelyn Research is an independent technology and research organization advancing formal verification, systems programming languages, and self-verifying AI infrastructure.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#products">
+          <span data-i18n="hero.cta.products">Explore Our Products</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="button button-secondary" href="https://exelynresearch.medium.com" target="_blank" rel="noreferrer">
+          <span data-i18n="hero.cta.research">Read Research Notes</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
       </div>
     </section>
 
-    <section class="section" id="architecture">
-      <div class="section-head">
-        <div class="section-kicker"><span>02</span> Architecture</div>
-        <h2>A narrow deterministic core. A wide evidence surface.</h2>
-        <p class="section-note">The execution boundary is intentionally small. Everything that can be probabilistic is kept outside it; everything that crosses it is typed, checked, and recorded.</p>
-      </div>
-
-      <div class="architecture-grid">
-        <div class="boundary-map glass">
-          <div class="panel-head">
-            <span class="mono-label">DETERMINISTIC BOUNDARY</span>
-            <span class="panel-status"><span class="status-dot"></span> fail-closed</span>
-          </div>
-          <div class="boundary-row is-advisory">
-            <span class="row-index">01</span>
-            <div class="row-copy"><span class="row-kicker">ADVISORY / NON-DETERMINISTIC</span><h3>Router and hypothesis field</h3><p>Fast, shadow, swarm, and discovery modes propose candidate actions. They do not execute them.</p></div>
-            <span class="row-state">ISOLATED</span>
-          </div>
-          <div class="boundary-row">
-            <span class="row-index">02</span>
-            <div class="row-copy"><span class="row-kicker">TYPED PLAN</span><h3>Contract-shaped operation</h3><p>Intent is lowered into a plan with explicit inputs, preconditions, budgets, and expected outputs.</p></div>
-            <span class="row-state">TYPED</span>
-          </div>
-          <div class="boundary-row">
-            <span class="row-index">03</span>
-            <div class="row-copy"><span class="row-kicker">GATE</span><h3>Policy, budget, and approval</h3><p>High-impact mutations require a causal replay, a verification path, and an explicit approval boundary.</p></div>
-            <span class="row-state">CHECKED</span>
-          </div>
-          <div class="boundary-row">
-            <span class="row-index">04</span>
-            <div class="row-copy"><span class="row-kicker">EXECUTION</span><h3>Lyn kernel and ARC runtime</h3><p>The deterministic kernel runs compiled C99 with deterministic memory management and contract guards.</p></div>
-            <span class="row-state">RUNNING</span>
-          </div>
-          <div class="boundary-row">
-            <span class="row-index">05</span>
-            <div class="row-copy"><span class="row-kicker">RECORD</span><h3>Signed evidence ledger</h3><p>Outcomes, failures, and recovery events are written to an append-only evidence path for replay.</p></div>
-            <span class="row-state">RECORDED</span>
-          </div>
-        </div>
-
-        <aside class="architecture-aside">
-          <div class="note-card glass">
-            <span class="mono-label">EXECUTION RULE</span>
-            <p class="note-lead">No model output becomes a write without a deterministic check.</p>
-            <pre class="mini-code"><span class="tok-keyword">requires</span> plan.is_typed()
-<span class="tok-keyword">requires</span> budget.remaining &gt;= <span class="tok-num">0</span>
-<span class="tok-keyword">ensures</span> result.is_evidence_backed()</pre>
-          </div>
-          <div class="note-card glass">
-            <span class="mono-label">RUNTIME PROFILE</span>
-            <ul class="spec-list">
-              <li><span>Compiler</span><strong>439 KB</strong></li>
-              <li><span>Kernel</span><strong>146.9 KB</strong></li>
-              <li><span>Peak RSS</span><strong>5.2 MB</strong></li>
-              <li><span>Recovery</span><strong>11 ms</strong></li>
-            </ul>
-          </div>
-          <div class="note-card glass">
-            <span class="mono-label">TARGETS</span>
-            <div class="chip-row"><span class="chip">C99</span><span class="chip">WASI</span><span class="chip">C FFI</span><span class="chip">Z3</span><span class="chip">LSP</span></div>
-          </div>
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="section-grid">
+        <aside class="section-aside">
+          <p class="kicker" data-i18n="about.kicker">About</p>
+          <h2 id="about-title" data-i18n="about.title">An independent research organization.</h2>
+          <p class="aside-note" data-i18n="about.note">Exelyn Research works where formal methods meet practical systems.</p>
         </aside>
+        <div class="section-content">
+          <p class="lead" data-i18n="about.lead">We build the foundations that let autonomous software be inspected, bounded, and trusted in production.</p>
+          <p class="body" data-i18n="about.body">Our work spans compilers, runtime systems, developer environments, and agent architectures. Each project is designed around a single principle: probabilistic intelligence should never be the final authority over deterministic execution.</p>
+          <p class="body" data-i18n="about.body2">The organization operates independently, with a long-term mandate to publish rigorous engineering work and ship infrastructure that remains legible after the model, the team, or the workload changes.</p>
+          <dl class="fact-row">
+            <div><dt data-i18n="about.fact.founded">Founded</dt><dd>2026</dd></div>
+            <div><dt data-i18n="about.fact.disciplines">Disciplines</dt><dd data-i18n="about.fact.disciplinesValue">Systems · Verification · AI</dd></div>
+            <div><dt data-i18n="about.fact.model">Model</dt><dd data-i18n="about.fact.modelValue">Independent</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="lab">
-      <div class="section-head">
-        <div class="section-kicker"><span>03</span> Interactive Lab</div>
-        <h2>Read the contracts. Run the verifier.</h2>
-        <p class="section-note">Switch between three production-shaped Lyn sources. The verifier panel returns a local simulation of the structured diagnostics emitted by <code>lyn verify --ai-json</code>.</p>
-      </div>
-
-      <div class="lab-shell glass">
-        <div class="lab-bar">
-          <div class="file-tabs" role="tablist" aria-label="Lyn source files">
-            <button class="file-tab is-active" type="button" role="tab" aria-selected="true" data-file="policy_gate">policy_gate.lyn</button>
-            <button class="file-tab" type="button" role="tab" aria-selected="false" data-file="ffi_wasm">ffi_wasm.lyn</button>
-            <button class="file-tab" type="button" role="tab" aria-selected="false" data-file="http_service">http_service.lyn</button>
-          </div>
-          <span class="lab-mode"><span class="status-dot"></span> verifier ready</span>
-        </div>
-
-        <div class="lab-grid">
-          <div class="code-pane">
-            <div class="pane-head"><span>LYN SOURCE</span><span id="lab-file-label" data-i18n-skip>policy_gate.lyn</span></div>
-            <pre class="code-block" id="lab-code" tabindex="0" aria-label="Selected Lyn source"><code></code></pre>
-            <div class="lab-actions">
-              <button class="button button-primary button-small" type="button" data-run-verify>Run <span class="mono">lyn verify --ai-json</span></button>
-              <button class="button button-ghost button-small" type="button" data-run-violation>Trigger violation test</button>
+    <section class="section research" id="research" aria-labelledby="research-title">
+      <div class="section-grid">
+        <aside class="section-aside">
+          <p class="kicker" data-i18n="research.kicker">Research</p>
+          <h2 id="research-title" data-i18n="research.title">Research with mathematical certainty.</h2>
+          <p class="aside-note" data-i18n="research.note">We treat verification as a design constraint, not an afterthought. Contracts, proofs, and replayable evidence are part of the architecture.</p>
+        </aside>
+        <div class="thesis-list">
+          <article class="thesis">
+            <span class="thesis-index" aria-hidden="true">01</span>
+            <div>
+              <h3 data-i18n="research.one.title">Autonomous Systems Engineering</h3>
+              <p data-i18n="research.one.body">Designing agent architectures where probabilistic AI reasoning is bounded by deterministic execution policies and replayable audit trails.</p>
             </div>
-          </div>
-          <div class="terminal-pane">
-            <div class="terminal-head"><span><i class="terminal-dot"></i> lyn verify</span><span id="lab-status" data-status="ready" data-i18n-skip>READY</span></div>
-            <pre class="terminal-output" id="lab-output" aria-live="polite" aria-atomic="true" data-i18n-skip></pre>
-            <div class="terminal-foot"><span>structured diagnostics</span><span>solver: z3</span></div>
-          </div>
+          </article>
+          <article class="thesis">
+            <span class="thesis-index" aria-hidden="true">02</span>
+            <div>
+              <h3 data-i18n="research.two.title">Contract-Verified Languages &amp; Compilers</h3>
+              <p data-i18n="research.two.body">Advancing lightweight native compilers with built-in formal contracts and static verification for safety-critical workloads.</p>
+            </div>
+          </article>
+          <article class="thesis">
+            <span class="thesis-index" aria-hidden="true">03</span>
+            <div>
+              <h3 data-i18n="research.three.title">Next-Generation Developer Environments</h3>
+              <p data-i18n="research.three.body">Crafting fast, local-first workspaces that unite human engineering precision with verifiable AI assistance.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="ecosystem">
-      <div class="section-head">
-        <div class="section-kicker"><span>04</span> Ecosystem</div>
-        <h2>Three systems. One execution path.</h2>
-        <p class="section-note">A developer environment, an autonomous runtime, and a deterministic core. Each layer is independently usable; together they form a verified path from intent to execution.</p>
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <div class="section-heading">
+        <p class="kicker" data-i18n="products.kicker">Products</p>
+        <h2 id="products-title" data-i18n="products.title">Three systems. One coherent stack.</h2>
+        <p class="section-lead" data-i18n="products.lead">Independent products with a shared commitment to deterministic execution, inspectable behavior, and long-term engineering quality.</p>
       </div>
 
-      <div class="ecosystem-grid">
-        <article class="repo-card glass">
-          <div class="repo-top">
-            <span class="repo-mark repo-mark-excode"><img src="assets/excode-logo.png" alt="Excode logo" width="38" height="38"></span>
-            <span class="repo-version">v0.1.4</span>
+      <div class="product-grid">
+        <article class="product-card glass">
+          <div class="product-top">
+            <span class="product-logo"><img src="assets/excode-logo.png" alt="Excode logo" width="48" height="48" data-i18n-alt="alt.excode"></span>
+            <span class="product-kind" data-i18n="products.excode.kind">Developer environment</span>
           </div>
-          <span class="mono-label">DEVELOPER ENVIRONMENT</span>
           <h3>Excode</h3>
-          <p>AI-native desktop code editor and focused workspace. Tauri 2 + React 19, CodeMirror 6, integrated terminal, split layouts, and multi-provider AI assistance.</p>
-          <ul class="repo-specs">
-            <li><span>Runtime</span><strong>Tauri 2 / Rust</strong></li>
-            <li><span>Editor</span><strong>CodeMirror 6</strong></li>
-            <li><span>Target</span><strong>Linux x86_64</strong></li>
+          <p class="product-desc" data-i18n="products.excode.desc">AI-native desktop code editor and focused engineering workspace built on Tauri 2, React 19, and CodeMirror 6 with integrated terminal and multi-provider intelligence.</p>
+          <ul class="capability-list">
+            <li data-i18n="products.excode.cap1">Tauri 2 + React 19</li>
+            <li data-i18n="products.excode.cap2">CodeMirror 6</li>
+            <li data-i18n="products.excode.cap3">Integrated terminal</li>
+            <li data-i18n="products.excode.cap4">Multi-provider intelligence</li>
           </ul>
-          <div class="chip-row"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Terminal</span><span class="chip">AI</span></div>
-          <a class="repo-link" href="https://github.com/EXELYN404/excode" target="_blank" rel="noreferrer">View repository <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="product-link" href="https://github.com/EXELYN404/excode" target="_blank" rel="noreferrer">
+            <span data-i18n="products.excode.link">Explore Excode</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </article>
 
-        <article class="repo-card glass">
-          <div class="repo-top">
-            <span class="repo-mark"><img src="assets/lyn-logo.svg" alt="" width="38" height="38"></span>
-            <span class="repo-version">v1.2.0</span>
+        <article class="product-card glass">
+          <div class="product-top">
+            <span class="product-logo"><img src="assets/exelyn-logo.svg" alt="EXELYN AGENT logo" width="48" height="48" data-i18n-alt="alt.agent"></span>
+            <span class="product-kind" data-i18n="products.agent.kind">Autonomous agent</span>
           </div>
-          <span class="mono-label">PROGRAMMING LANGUAGE</span>
-          <h3>Lyn</h3>
-          <p>A 439 KB C11 compiler lowering to strict C99, with requires/ensures/invariant contracts, Z3 proving, C FFI, and wasm32-wasi.</p>
-          <ul class="repo-specs">
-            <li><span>Compiler</span><strong>439 KB</strong></li>
-            <li><span>Build</span><strong>78 ms</strong></li>
-            <li><span>Output</span><strong>C99 / WASI</strong></li>
-          </ul>
-          <div class="chip-row"><span class="chip">C99</span><span class="chip">WASI</span><span class="chip">Z3</span><span class="chip">LSP</span></div>
-          <a class="repo-link" href="https://github.com/Exelyn-Research/lyn-lang" target="_blank" rel="noreferrer">View repository <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        </article>
-
-        <article class="repo-card glass">
-          <div class="repo-top">
-            <span class="repo-mark"><img src="assets/exelyn-logo.svg" alt="" width="38" height="38"></span>
-            <span class="repo-version">kernel v1.2.0</span>
-          </div>
-          <span class="mono-label">AUTONOMOUS AGENT</span>
           <h3>EXELYN AGENT</h3>
-          <p>A terminal-native autonomous coding agent powered by a 146.9 KB Lyn v1.2.0 deterministic kernel. Evidence-gated missions, causal replay, and recovery from pipeline failures.</p>
-          <ul class="repo-specs">
-            <li><span>Kernel</span><strong>146.9 KB</strong></li>
-            <li><span>Peak RSS</span><strong>5.2 MB</strong></li>
-            <li><span>Recovery</span><strong>11 ms</strong></li>
+          <p class="product-desc" data-i18n="products.agent.desc">Terminal-native autonomous coding agent powered by a deterministic control kernel, causal incident replay, and evidence-gated execution.</p>
+          <ul class="capability-list">
+            <li data-i18n="products.agent.cap1">Deterministic control kernel</li>
+            <li data-i18n="products.agent.cap2">Causal incident replay</li>
+            <li data-i18n="products.agent.cap3">Evidence-gated execution</li>
           </ul>
-          <div class="chip-row"><span class="chip">TUI</span><span class="chip">missions</span><span class="chip">replay</span><span class="chip">WAL</span></div>
-          <a class="repo-link" href="https://github.com/EXELYN404/exelyn-babu" target="_blank" rel="noreferrer">View repository <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="product-link" href="https://github.com/EXELYN404/exelyn-babu" target="_blank" rel="noreferrer">
+            <span data-i18n="products.agent.link">Explore EXELYN AGENT</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="product-card glass">
+          <div class="product-top">
+            <span class="product-logo"><img src="assets/lyn-logo.svg" alt="Lyn logo" width="48" height="48" data-i18n-alt="alt.lyn"></span>
+            <span class="product-kind" data-i18n="products.lyn.kind">Systems language</span>
+          </div>
+          <h3>Lyn Programming Language</h3>
+          <p class="product-desc" data-i18n="products.lyn.desc">Compact C99-targeting systems language (v1.2.0) featuring deterministic ARC memory, built-in requires/ensures/invariant contracts, C FFI, and WebAssembly support.</p>
+          <ul class="capability-list">
+            <li data-i18n="products.lyn.cap1">Deterministic ARC memory</li>
+            <li data-i18n="products.lyn.cap2">requires / ensures / invariant contracts</li>
+            <li data-i18n="products.lyn.cap3">C FFI and WebAssembly</li>
+          </ul>
+          <a class="product-link" href="https://github.com/Exelyn-Research/lyn-lang" target="_blank" rel="noreferrer">
+            <span data-i18n="products.lyn.link">Explore Lyn</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </article>
       </div>
 
-      <div class="ecosystem-secondary">
-        <a class="tool-strip glass" href="https://github.com/Exelyn-Research/tree-sitter-lyn" target="_blank" rel="noreferrer">
-          <span class="tool-mark">TS</span>
-          <span class="tool-copy"><span class="mono-label">FOUNDATIONAL TOOLING</span><strong>Tree-sitter Lyn <em>v1.2.0</em></strong><span>Incremental parser and highlight queries for Neovim, Zed, and Helix.</span></span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <div class="benchmark-strip" aria-label="Selected engineering benchmarks" data-i18n-aria="benchmarks.label">
+        <div class="benchmark-item"><span class="benchmark-value">439 KB</span><span class="benchmark-label" data-i18n="benchmarks.compiler">Compiler footprint</span></div>
+        <div class="benchmark-item"><span class="benchmark-value">25,806 req/s</span><span class="benchmark-label" data-i18n="benchmarks.http">Native HTTP throughput</span></div>
+        <div class="benchmark-item"><span class="benchmark-value">11 ms</span><span class="benchmark-label" data-i18n="benchmarks.recovery">Crash recovery</span></div>
+        <div class="benchmark-item"><span class="benchmark-value">933/933</span><span class="benchmark-label" data-i18n="benchmarks.tests">Verified test suites</span></div>
+      </div>
+    </section>
+
+    <section class="section publications" id="publications" aria-labelledby="publications-title">
+      <div class="section-heading">
+        <p class="kicker" data-i18n="publications.kicker">Publications</p>
+        <h2 id="publications-title" data-i18n="publications.title">Research notes and engineering reports.</h2>
+        <p class="section-lead" data-i18n="publications.lead">Selected writing on language design, deterministic systems, and production agent infrastructure.</p>
+      </div>
+
+      <div class="publication-list">
+        <a class="publication-card glass" href="https://exelynresearch.medium.com/from-compiler-to-production-scaling-lyn-to-v1-2-0-inside-a-deterministic-ai-agent-kernel-e69be945fff1" target="_blank" rel="noreferrer">
+          <div class="publication-meta"><span data-i18n="publications.one.meta">Medium — Systems Engineering</span><span>2026</span></div>
+          <div class="publication-body">
+            <h3 data-i18n="publications.one.title">Part II — From Compiler to Production: Scaling Lyn to v1.2.0 Inside a Deterministic AI Agent Kernel</h3>
+            <p data-i18n="publications.one.desc">A production account of scaling Lyn from compiler prototype to the control layer of a deterministic AI agent kernel.</p>
+            <span class="publication-read" data-i18n="publications.one.link">Read note</span>
+          </div>
+          <svg class="icon publication-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <a class="tool-strip glass" href="https://github.com/Exelyn-Research/lyn-lang/tree/main/examples/exelyn_agent_cloud" target="_blank" rel="noreferrer">
-          <span class="tool-mark">AC</span>
-          <span class="tool-copy"><span class="mono-label">FULL-STACK REFERENCE</span><strong>Exelyn Agent Cloud <em>195 KB</em></strong><span>Contract-verified SaaS binary with auth, credits, API keys, SSE, and playground rate limiting.</span></span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+
+        <a class="publication-card glass" href="https://exelynresearch.medium.com/deterministic-systems-verified-by-contract-introducing-lyn-v1-0-0-584c4b4e04fc" target="_blank" rel="noreferrer">
+          <div class="publication-meta"><span data-i18n="publications.two.meta">Medium — Language Design</span><span>2026</span></div>
+          <div class="publication-body">
+            <h3 data-i18n="publications.two.title">Part I — Introducing Lyn: A Contract-Verified Systems Language for Deterministic AI Agents</h3>
+            <p data-i18n="publications.two.desc">The design rationale behind a compact systems language with built-in contracts, deterministic memory, and native AI diagnostics.</p>
+            <span class="publication-read" data-i18n="publications.two.link">Read note</span>
+          </div>
+          <svg class="icon publication-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+
+        <a class="publication-card glass" href="https://github.com/Exelyn-Research/lyn-lang/tree/main/tests/enterprise" target="_blank" rel="noreferrer">
+          <div class="publication-meta"><span data-i18n="publications.three.meta">GitHub — Technical Report</span><span>2026</span></div>
+          <div class="publication-body">
+            <h3 data-i18n="publications.three.title">Enterprise Workload Audit: 500-Mission Concurrency &amp; SIGKILL Ledger Recovery</h3>
+            <p data-i18n="publications.three.desc">A reproducible audit of concurrent mission execution, crash recovery, and ledger integrity under adversarial production conditions.</p>
+            <span class="publication-read" data-i18n="publications.three.link">Read report</span>
+          </div>
+          <svg class="icon publication-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </div>
     </section>
 
-    <section class="section" id="telemetry">
-      <div class="section-head">
-        <div class="section-kicker"><span>05</span> Telemetry</div>
-        <h2>Measured on the host, not inferred from a deck.</h2>
-        <p class="section-note">Published release measurements from Linux x86_64. Filter by subsystem; each card keeps the measured value, the workload, and the constraint.</p>
-      </div>
-
-      <div class="telemetry-toolbar" role="group" aria-label="Filter telemetry">
-        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-button" type="button" data-filter="compiler" aria-pressed="false">Compiler</button>
-        <button class="filter-button" type="button" data-filter="agent" aria-pressed="false">Agent kernel</button>
-        <button class="filter-button" type="button" data-filter="recovery" aria-pressed="false">Fault recovery</button>
-        <span class="telemetry-count" data-telemetry-count data-i18n-skip>6 measurements</span>
-      </div>
-
-      <div class="telemetry-grid" data-telemetry-grid>
-        <article class="telemetry-card glass" data-category="compiler">
-          <div class="telemetry-top"><span>COMPILER</span><span>LYN 1.2.0</span></div>
-          <div class="metric">439 <span>KB</span></div>
-          <h3>Compiler binary</h3>
-          <p>Single C11 executable. <strong>78 ms</strong> compile time on recursive <code>fib(32)</code>; 27 MB peak compile RSS.</p>
-          <div class="meter"><span style="--value: 82%"></span></div>
-          <div class="telemetry-foot"><span>size profile</span><span>O2 / stripped</span></div>
-        </article>
-
-        <article class="telemetry-card glass" data-category="agent">
-          <div class="telemetry-top"><span>AGENT KERNEL</span><span>EXELYN AGENT</span></div>
-          <div class="metric">146.9 <span>KB</span></div>
-          <h3>Hybrid agent kernel</h3>
-          <p>Lyn v1.2.0 deterministic kernel. <strong>5.2 MB</strong> peak RSS under 500 concurrent missions.</p>
-          <div class="meter"><span style="--value: 68%"></span></div>
-          <div class="telemetry-foot"><span>native C99</span><span>no VM</span></div>
-        </article>
-
-        <article class="telemetry-card glass" data-category="agent">
-          <div class="telemetry-top"><span>RUNTIME</span><span>HTTP / KEEP-ALIVE</span></div>
-          <div class="metric">25,806 <span>req/s</span></div>
-          <h3>Native HTTP throughput</h3>
-          <p><strong>0.72 ms</strong> p99 latency. <strong>2.04 MB</strong> flat RSS over 148,393 requests.</p>
-          <div class="meter"><span style="--value: 96%"></span></div>
-          <div class="telemetry-foot"><span>5,000 requests</span><span>0 errors</span></div>
-        </article>
-
-        <article class="telemetry-card glass" data-category="recovery">
-          <div class="telemetry-top"><span>FAULT RECOVERY</span><span>SIGKILL</span></div>
-          <div class="metric">11 <span>ms</span></div>
-          <h3>Abrupt SIGKILL recovery</h3>
-          <p><strong>500/500</strong> missions recovered. <strong>0</strong> corrupted records. Ledger replay stays deterministic.</p>
-          <div class="meter"><span style="--value: 90%"></span></div>
-          <div class="telemetry-foot"><span>WAL replay</span><span>crash-safe</span></div>
-        </article>
-
-        <article class="telemetry-card glass" data-category="compiler">
-          <div class="telemetry-top"><span>WASI</span><span>FORGED TOOL</span></div>
-          <div class="metric">15.0 <span>KB</span></div>
-          <h3>Sandboxed wasm32-wasi artifact</h3>
-          <p>Portable forged tool built in <strong>99 ms</strong>. Hashed, catalogued, and executed through a WASI host.</p>
-          <div class="meter"><span style="--value: 54%"></span></div>
-          <div class="telemetry-foot"><span>wasm32-wasi</span><span>sandboxed</span></div>
-        </article>
-
-        <article class="telemetry-card glass" data-category="compiler">
-          <div class="telemetry-top"><span>VERIFICATION</span><span>FULL SUITE</span></div>
-          <div class="metric">933<span>/933</span></div>
-          <h3>Integration checks passing</h3>
-          <p>Plus <strong>51/51</strong> Lyn language and contract tests and <strong>41/41</strong> AddressSanitizer checks. Zero leaks in the ASan path.</p>
-          <div class="meter"><span style="--value: 100%"></span></div>
-          <div class="telemetry-foot"><span>Node.js</span><span>Lyn / ASan</span></div>
-        </article>
-      </div>
-      <p class="telemetry-note">Measurements reflect the published v1.2.0 release profile. Re-run the local suites before applying results to a different host.</p>
-    </section>
-
-    <section class="publication-strip glass" aria-labelledby="publications-title">
-      <div>
-        <span class="mono-label" id="publications-title">PUBLICATIONS &amp; COMMUNITY</span>
-        <p>Research notes, source, and the agent community.</p>
-      </div>
-      <div class="publication-links">
-        <a href="https://exelynresearch.medium.com" target="_blank" rel="noreferrer">Medium <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        <a href="https://github.com/Exelyn-Research" target="_blank" rel="noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        <a href="https://t.me/exelynagentcommunity" target="_blank" rel="noreferrer">Telegram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <section class="section community" id="community" aria-labelledby="community-title">
+      <div class="community-panel">
+        <div class="community-copy">
+          <p class="kicker" data-i18n="community.kicker">Community</p>
+          <h2 id="community-title" data-i18n="community.title">Open research, open infrastructure.</h2>
+          <p class="section-lead" data-i18n="community.lead">Follow the work, inspect the source, and build with us.</p>
+        </div>
+        <div class="community-links">
+          <a href="https://github.com/Exelyn-Research" target="_blank" rel="noreferrer">
+            <span><strong>GitHub</strong><small data-i18n="community.github.desc">Source, releases, and technical reports.</small></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a href="https://exelynresearch.medium.com" target="_blank" rel="noreferrer">
+            <span><strong>Medium</strong><small data-i18n="community.medium.desc">Research notes and long-form engineering writing.</small></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/search/results/companies/?keywords=Exelyn%20Research" target="_blank" rel="noreferrer">
+            <span><strong>LinkedIn</strong><small data-i18n="community.linkedin.desc">Organization updates and professional network.</small></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a href="https://t.me/exelynagentcommunity" target="_blank" rel="noreferrer">
+            <span><strong>Telegram</strong><small data-i18n="community.telegram.desc">Community discussion and release updates.</small></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <span class="brand-mark"><img src="assets/exelyn-logo.svg" alt="" width="36" height="36"></span>
-      <div><strong>EXELYN RESEARCH</strong><span>Self-verifying systems. Evidence-gated autonomy.</span></div>
+  <footer class="site-footer" id="footer">
+    <div class="footer-shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Exelyn Research home" data-i18n-aria="nav.home">
+            <img src="assets/exelyn-logo.svg" alt="" width="32" height="32">
+            <span class="brand-name">Exelyn Research</span>
+          </a>
+          <p data-i18n="footer.tagline">Independent research in systems, verification, and autonomous intelligence.</p>
+        </div>
+
+        <div class="footer-columns">
+          <div>
+            <h3 data-i18n="footer.organization">Organization</h3>
+            <a href="#about" data-i18n="nav.about">About</a>
+            <a href="#research" data-i18n="nav.research">Research</a>
+            <a href="#products" data-i18n="nav.products">Products</a>
+            <a href="#publications" data-i18n="nav.publications">Publications</a>
+          </div>
+          <div>
+            <h3 data-i18n="footer.products">Products</h3>
+            <a href="https://github.com/EXELYN404/excode" target="_blank" rel="noreferrer">Excode</a>
+            <a href="https://github.com/EXELYN404/exelyn-babu" target="_blank" rel="noreferrer">EXELYN AGENT</a>
+            <a href="https://github.com/Exelyn-Research/lyn-lang" target="_blank" rel="noreferrer">Lyn</a>
+          </div>
+          <div>
+            <h3 data-i18n="footer.research">Research</h3>
+            <a href="https://exelynresearch.medium.com" target="_blank" rel="noreferrer" data-i18n="footer.notes">Research notes</a>
+            <a href="https://github.com/Exelyn-Research/lyn-lang/tree/main/tests/enterprise" target="_blank" rel="noreferrer" data-i18n="footer.reports">Technical reports</a>
+            <a href="https://github.com/Exelyn-Research/lyn-lang" target="_blank" rel="noreferrer" data-i18n="footer.repository">Lyn repository</a>
+          </div>
+          <div>
+            <h3 data-i18n="footer.community">Community</h3>
+            <a href="https://github.com/Exelyn-Research" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://exelynresearch.medium.com" target="_blank" rel="noreferrer">Medium</a>
+            <a href="https://www.linkedin.com/search/results/companies/?keywords=Exelyn%20Research" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://t.me/exelynagentcommunity" target="_blank" rel="noreferrer">Telegram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Exelyn Research</span>
+        <span data-i18n="footer.rights">All rights reserved.</span>
+        <a href="#top" data-i18n="footer.backTop">Back to top</a>
+      </div>
     </div>
-    <p class="footer-note">Independent research and engineering. Excode · EXELYN AGENT · Lyn v1.2.0.</p>
-    <div class="footer-links">
-      <a href="https://github.com/Exelyn-Research" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://exelynresearch.medium.com" target="_blank" rel="noreferrer">Medium</a>
-      <a href="https://t.me/exelynagentcommunity" target="_blank" rel="noreferrer">Telegram</a>
-    </div>
-    <span class="footer-year">© 2026 Exelyn Research</span>
   </footer>
 
-  <script src="i18n.js"></script>
-  <script src="app.js"></script>
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
