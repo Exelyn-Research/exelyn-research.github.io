@@ -31,6 +31,7 @@ index.html                  Institutional organization site
 styles.css                  Monochrome obsidian glass design system
 i18n.js                     English and Indonesian copy
 app.js                      Navigation, language selector, showcase, and dialogs
+SPEC.md                     Website behavior and content specification
 assets/exelyn-logo.svg      Exelyn Research organization mark
 assets/lyn-logo.svg         Lyn language mark
 assets/excode-logo.png      Excode mark from EXELYN404/excode
